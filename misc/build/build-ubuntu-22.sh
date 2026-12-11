@@ -18,7 +18,8 @@ git submodule update --init
 #sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libdrm-dev libgbm-dev libgl1-mesa-dev libgles2-mesa-dev libegl1-mesa-dev libdbus-1-dev libwayland-dev libdecor-0-dev
 
 
-git clone https://github.com/opencv/opencv.git --depth 1 --branch $OPENCV_VERSION
+. misc/build/functions.sh
+download opencv https://github.com/opencv/opencv.git "$OPENCV_VERSION"
 cd opencv
 cmake -B build \
   -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
@@ -28,7 +29,8 @@ cmake --build build --target install -j "$(nproc)"
 cd ..
 
 
-git clone https://github.com/gabime/spdlog.git --depth 1 --branch $SPDLOG_VERSION
+. misc/build/functions.sh
+download spdlog https://github.com/gabime/spdlog.git "$SPDLOG_VERSION"
 cd spdlog
 cmake -B build \
   -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
@@ -37,14 +39,16 @@ cmake --build build --target install -j "$(nproc)"
 cd ..
 
 
-git clone https://github.com/catchorg/Catch2.git catch --depth 1 --branch $CATCH_VERSION
+. misc/build/functions.sh
+download catch https://github.com/catchorg/Catch2.git "$CATCH_VERSION"
 cd catch
 cmake -B build -DCMAKE_INSTALL_PREFIX=install -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DBUILD_TESTING=OFF
 cmake --build build --target install -j "$(nproc)"
 cd ..
 
 
-git clone https://github.com/Exiv2/exiv2.git --depth 1 --branch $EXIV2_VERSION
+. misc/build/functions.sh
+download exiv2 https://github.com/Exiv2/exiv2.git "$EXIV2_VERSION"
 cd exiv2
 cmake -B build \
   -DCMAKE_INSTALL_PREFIX=install \
@@ -54,7 +58,8 @@ cmake --build build --target install -j "$(nproc)"
 cd ..
 
 
-git clone https://github.com/libsdl-org/SDL.git --depth 1 --branch $SDL_VERSION
+. misc/build/functions.sh
+download SDL https://github.com/libsdl-org/SDL.git "$SDL_VERSION"
 cd SDL
 cmake -B build \
   -DCMAKE_INSTALL_PREFIX=install \

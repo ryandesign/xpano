@@ -16,7 +16,8 @@ git -C external/imgui `
 
 
 
-git clone https://github.com/opencv/opencv.git --depth 1 --branch $env:OPENCV_VERSION
+. misc/build/functions.ps1
+download opencv https://github.com/opencv/opencv.git $env:OPENCV_VERSION
 cd opencv
 cmake -B build -G "$env:GENERATOR" `
   -DBUILD_SHARED_LIBS=OFF `
@@ -26,9 +27,10 @@ cmake --build build --target install --config "$env:BUILD_TYPE"
 cd ..
 
 
-git clone https://github.com/libsdl-org/SDL.git --depth 1 --branch $env:SDL_VERSION
+. misc/build/functions.ps1
+download SDL https://github.com/libsdl-org/SDL.git $env:SDL_VERSION `
+  misc/build/windows-store/0002-disable-sdl-dynamic-api.patch
 cd sdl
-git apply ../misc/build/windows-store/0002-disable-sdl-dynamic-api.patch
 cmake -B build -G "$env:GENERATOR" `
   -DBUILD_SHARED_LIBS=OFF `
   -DCMAKE_INSTALL_PREFIX=install `
@@ -40,7 +42,8 @@ cmake --build build --target install --config "$env:BUILD_TYPE"
 cd ..
 
 
-git clone https://github.com/catchorg/Catch2.git catch --depth 1 --branch $env:CATCH_VERSION
+. misc/build/functions.ps1
+download catch https://github.com/catchorg/Catch2.git $env:CATCH_VERSION
 cd catch
 cmake -B build -G "$env:GENERATOR" `
   -DCMAKE_INSTALL_PREFIX=install `
@@ -51,7 +54,8 @@ cmake --build build --target install --config $env:BUILD_TYPE
 cd ..
 
 
-git clone https://github.com/gabime/spdlog.git --depth 1 --branch $env:SPDLOG_VERSION
+. misc/build/functions.ps1
+download spdlog https://github.com/gabime/spdlog.git $env:SPDLOG_VERSION
 cd spdlog
 cmake -B build -G "$env:GENERATOR" `
   -DCMAKE_INSTALL_PREFIX=build/install `
@@ -61,7 +65,8 @@ cmake --build build --target install --config $env:BUILD_TYPE
 cd ..
 
 
-git clone https://github.com/Exiv2/exiv2.git --depth 1 --branch $env:EXIV2_VERSION
+. misc/build/functions.ps1
+download exiv2 https://github.com/Exiv2/exiv2.git $env:EXIV2_VERSION
 cd exiv2
 cmake -B build -G "$env:GENERATOR" `
   -DBUILD_SHARED_LIBS=OFF `

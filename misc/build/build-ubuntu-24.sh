@@ -16,7 +16,8 @@ git submodule update --init
 #sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libdrm-dev libgbm-dev libgl1-mesa-dev libgles2-mesa-dev libegl1-mesa-dev libdbus-1-dev libwayland-dev libdecor-0-dev
 
 
-git clone https://github.com/Exiv2/exiv2.git --depth 1 --branch $EXIV2_VERSION
+. misc/build/functions.sh
+download exiv2 https://github.com/Exiv2/exiv2.git "$EXIV2_VERSION"
 cd exiv2
 cmake -B build \
   -DCMAKE_INSTALL_PREFIX=install \
@@ -26,7 +27,8 @@ cmake --build build --target install -j "$(nproc)"
 cd ..
 
 
-git clone https://github.com/libsdl-org/SDL.git --depth 1 --branch $SDL_VERSION
+. misc/build/functions.sh
+download SDL https://github.com/libsdl-org/SDL.git "$SDL_VERSION"
 cd SDL
 cmake -B build \
   -DCMAKE_INSTALL_PREFIX=install \
