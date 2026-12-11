@@ -22,7 +22,7 @@ cmake -B build \
   -DCMAKE_INSTALL_PREFIX=install \
   -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
   `cat ../misc/build/exiv2-minimal-flags.txt`
-cmake --build build --target install -j $(nproc)
+cmake --build build --target install -j "$(nproc)"
 cd ..
 
 
@@ -32,7 +32,7 @@ cmake -B build \
   -DCMAKE_INSTALL_PREFIX=install \
   -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
   `cat ../misc/build/sdl3-minimal-flags.txt`
-cmake --build build --target install -j $(nproc)
+cmake --build build --target install -j "$(nproc)"
 cd ..
 
 cmake -B build \
@@ -43,7 +43,7 @@ cmake -B build \
   -Dexiv2_ROOT=`pwd`/exiv2/install \
   -DSDL3_ROOT=`pwd`/SDL/install
 
-cmake --build build -j $(nproc) --target install
+cmake --build build --target install -j "$(nproc)"
 cd build
 ctest --output-on-failure
 cd ..

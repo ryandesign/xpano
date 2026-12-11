@@ -24,7 +24,7 @@ cmake -B build \
   -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
   -DCMAKE_INSTALL_PREFIX=install \
   `cat ../misc/build/opencv-minimal-flags.txt`
-cmake --build build --target install -j $(nproc)
+cmake --build build --target install -j "$(nproc)"
 cd ..
 
 
@@ -33,14 +33,14 @@ cd spdlog
 cmake -B build \
   -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
   -DCMAKE_INSTALL_PREFIX=build/install
-cmake --build build --target install -j $(nproc)
+cmake --build build --target install -j "$(nproc)"
 cd ..
 
 
 git clone https://github.com/catchorg/Catch2.git catch --depth 1 --branch $CATCH_VERSION
 cd catch
 cmake -B build -DCMAKE_INSTALL_PREFIX=install -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DBUILD_TESTING=OFF
-cmake --build build -j $(nproc) --target install
+cmake --build build --target install -j "$(nproc)"
 cd ..
 
 
@@ -50,7 +50,7 @@ cmake -B build \
   -DCMAKE_INSTALL_PREFIX=install \
   -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
   `cat ../misc/build/exiv2-minimal-flags.txt`
-cmake --build build --target install -j $(nproc)
+cmake --build build --target install -j "$(nproc)"
 cd ..
 
 
@@ -60,7 +60,7 @@ cmake -B build \
   -DCMAKE_INSTALL_PREFIX=install \
   -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
   `cat ../misc/build/sdl3-minimal-flags.txt`
-cmake --build build --target install -j $(nproc)
+cmake --build build --target install -j "$(nproc)"
 cd ..
 
 cmake -B build \
@@ -74,7 +74,7 @@ cmake -B build \
   -Dexiv2_ROOT=`pwd`/exiv2/install \
   -DSDL3_ROOT=`pwd`/SDL/install
 
-cmake --build build -j $(nproc) --target install
+cmake --build build --target install -j "$(nproc)"
 cd build
 ctest --output-on-failure
 cd ..

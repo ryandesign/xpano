@@ -20,7 +20,7 @@ cd spdlog
 cmake -B build \
   -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
   -DCMAKE_INSTALL_PREFIX=build/install
-cmake --build build --target install -j $(nproc)
+cmake --build build --target install -j "$(nproc)"
 cd ..
 
 cmake -B build \
@@ -30,7 +30,7 @@ cmake -B build \
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
   -Dspdlog_ROOT=`pwd`/spdlog/build/install
 
-cmake --build build -j $(nproc) --target install
+cmake --build build --target install -j "$(nproc)"
 cd build
 ctest --output-on-failure
 cd ..
