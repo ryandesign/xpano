@@ -15,6 +15,7 @@ function download {
   }
   echo "Downloading $dir $tag"
   git clone $url $dir `
+    -c advice.detachedHead=false `
     --branch "tags/$tag" `
     --depth 1
   if ($patches.Count -eq 0) {

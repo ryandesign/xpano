@@ -12,6 +12,7 @@ download() {
   fi
   echo "Downloading $dir $tag"
   git clone "$url" "$dir" \
+    -c advice.detachedHead=false \
     --branch "tags/$tag" \
     --depth 1 || return
   [ $# -eq 0 ] && return
