@@ -5,6 +5,14 @@ $functions_included=1
 
 function download {
   $dir, $url, $tag, $patches = $args
+  $description=@(git -C $dir describe 2>$null)
+  If ($description -eq $tag) {
+    return
+  }
+  If (Test-Path "$dir") {
+    echo "Removing $dir $description"
+    Remove-Item $dir -Recurse -Force
+  }
   echo "Downloading $dir $tag"
   git clone $url $dir `
     --branch "tags/$tag" `
